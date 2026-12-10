@@ -1,0 +1,124 @@
+/* =========================================================
+   VELLORO · Estilos de la tienda
+   ---------------------------------------------------------
+   Colores: se definen una sola vez en :root (modo claro y
+   oscuro automático). Tipografías: Cormorant Garamond para
+   títulos e Inter para el resto.
+   ========================================================= */
+
+/* ---------- Variables y base ---------- */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#777,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--tile:light-dark(#f3f3f3,#1a1a1a);--inv:light-dark(#fff,#0e0e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+
+/* ---------- Barra de anuncio y cabecera ---------- */
+.ann{background:var(--ink);color:var(--inv);text-align:center;font-size:11px;letter-spacing:.14em;padding:8px 12px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px max(3vw,8px)}
+.ib{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.menu-b{justify-self:start;font-size:11px;letter-spacing:.12em}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;text-decoration:none;letter-spacing:.06em}
+.hr{justify-self:end;display:flex}
+.cnt{position:absolute;top:6px;right:2px;font-size:10px;font-weight:500}
+
+/* ---------- Contenido, buscador y portada ---------- */
+main{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 40px}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:0 16px;margin:18px 0;height:46px}
+.search input{border:0;background:none;color:inherit;font:inherit;font-size:16px;flex:1;outline:0}
+.hero{display:block;background:linear-gradient(#686868,#999 45%,#a2a2a2);margin:0 calc(-1*max(3vw,12px))}.hero img{display:block;width:100%;max-width:640px;max-height:88vh;object-fit:contain;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:34px 0 6px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--mut);font-size:13px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 18px;min-height:40px}
+
+/* ---------- Cuadrícula de productos ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:26px 12px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{text-decoration:none;display:block;position:relative}
+.ph{background:#fff;aspect-ratio:1/1.08;display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;transition:transform .5s;display:block}
+.card:hover .ph img{transform:scale(1.04)}
+.mark{display:block;height:34px;width:auto}
+:root[data-theme=dark] .mark{filter:invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mark{filter:invert(1)}}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 20px 14px}.brands a{border:0!important;padding:0!important;display:block!important;text-align:center;font-family:Inter,sans-serif!important;font-size:12px!important;color:var(--mut)}.brands span{display:grid;place-items:center;aspect-ratio:1;background:#111;color:#fff;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.08em}.brands img{width:55%;filter:invert(1)}.brands img.vd{width:100%;height:100%;object-fit:cover;filter:none}
+.bbanner{background:#000;margin:18px 0 0}.bbanner img{display:block;width:min(100%,520px);margin:0 auto}
+.fav{position:absolute;top:4px;right:4px;width:40px;height:40px;display:grid;place-items:center}
+.fav svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5}
+.fav.on svg{fill:var(--ink)}
+.badge{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--inv);font-size:11px;padding:3px 8px;letter-spacing:.04em}
+.soon{font-size:13px;color:var(--mut);margin-top:10px}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.nm{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin:10px 0 2px}
+.pr{font-size:13px;color:var(--mut);white-space:nowrap}
+.pr s{margin-right:6px}.pr b{font-weight:400;color:var(--ink)}
+.dots{display:flex;gap:0;margin:2px 0 0 -8px}.dots button{width:26px;height:28px;display:grid;place-items:center;padding:0}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--mut)}.dots button.on i{outline:1px solid var(--ink);outline-offset:2px}
+.more{display:block;text-decoration:none;margin:34px auto;border:1px solid var(--ink);padding:14px 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:44px}
+.empty{color:var(--mut);padding:30px 0}
+
+/* ---------- Página de producto ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:44px;font-size:14px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:10px}.crumb a{color:var(--mut)}
+.pd{display:grid;gap:28px}
+@media(min-width:820px){.pd{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal>div{flex:0 0 100%;scroll-snap-align:start}
+.gdots{display:flex;gap:6px;justify-content:center;margin-top:10px}.gdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.gdots i.on{background:var(--ink)}
+.brand{font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.pd h1{font-family:Inter,sans-serif;font-size:18px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin:4px 0 8px;line-height:1.35}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin:22px 0 10px;display:flex;justify-content:space-between}
+.lbl button{text-decoration:underline;font-size:11px;letter-spacing:.1em}
+.sw{display:flex;gap:10px}.sw button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);padding:3px}.sw button span{display:block;width:100%;height:100%;border-radius:50%}
+.sw button.on{border-color:var(--ink);border-width:2px}
+.sz{display:flex;gap:8px;flex-wrap:wrap}.sz button{width:52px;height:44px;border:1px solid var(--line)}.sz button.on{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.err{color:#c62828;font-size:12px;min-height:18px;margin-top:6px}
+.add{width:100%;background:var(--ink);color:var(--inv);padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;min-height:50px}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line);margin-top:26px}
+summary{list-style:none;padding:16px 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;display:flex;justify-content:space-between;cursor:pointer}
+summary::after{content:"+"}details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mut)}
+
+/* ---------- Paneles laterales: menú, carrito, filtros, guía ---------- */
+.scrim{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.panel{position:fixed;top:0;bottom:0;width:min(420px,92vw);background:var(--bg);z-index:50;transition:transform .3s;display:flex;flex-direction:column;overflow-y:auto}
+.panel.l{left:0;transform:translateX(-102%)}.panel.r{right:0;transform:translateX(102%)}
+body.m-open .scrim,body.c-open .scrim,body.f-open .scrim,body.g-open .scrim{opacity:1;pointer-events:auto}
+body.m-open #menu,body.c-open #cart,body.f-open #filt,body.g-open #guide{transform:none}
+.ph-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.ph-h h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;margin:0}
+.nav a,.nav button.sec{display:flex;justify-content:space-between;align-items:center;width:100%;font-family:"Cormorant Garamond",serif;font-size:26px;text-decoration:none;padding:16px 20px;border-bottom:1px solid var(--line);text-align:left}
+.sub{display:none;padding:4px 0 10px}.sub.open{display:block}
+.sub a{font-family:Inter,sans-serif;font-size:15px;border:0;padding:10px 32px;color:var(--mut)}
+.contact{padding:20px;font-size:14px}.contact p{margin:0 0 6px;font-size:12px;color:var(--mut)}.contact a{display:flex;align-items:center;gap:10px;padding:8px 0;text-decoration:none}
+.lines{flex:1;padding:0 20px}
+.li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.li .ph{aspect-ratio:1}.li small{display:block;color:var(--mut);font-size:12px}
+.qty{display:inline-flex;border:1px solid var(--line);margin-top:8px}.qty button{width:34px;height:34px}.qty span{width:28px;display:grid;place-items:center;font-size:13px}
+.rm{font-size:12px;color:var(--mut);text-decoration:underline;align-self:start;min-height:34px}
+.foot{padding:18px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}
+.foot input,.foot textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:none;color:inherit;padding:10px 12px;margin-bottom:8px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#1f8f4e;color:#fff;padding:15px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;min-height:50px}
+.wa svg{width:20px;height:20px;fill:#fff}
+.note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+.fsec{padding:16px 20px;border-bottom:1px solid var(--line)}.fsec h4{margin:0 0 10px;font-weight:500;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--line);border-radius:30px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.chips button.on{border-color:var(--ink);background:var(--ink);color:var(--inv)}
+.chips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--mut)}
+.fbtns{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:16px 20px;margin-top:auto}
+.fbtns button{min-height:48px;border:1px solid var(--ink)}.fbtns button:last-child{background:var(--ink);color:var(--inv)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 20px;width:calc(100% - 40px)}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}
+
+/* ---------- Aviso, pie de página ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--inv);padding:12px 20px;font-size:13px;z-index:60;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+.sfoot{border-top:1px solid var(--line);margin-top:40px;padding:36px 20px 50px;text-align:center}
+.sfoot .cols{display:inline-grid;grid-template-columns:auto auto;gap:40px;text-align:left;margin:16px 0}
+.sfoot h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;font-weight:500}
+.sfoot a{display:block;font-size:13px;color:var(--mut);text-decoration:none;padding:4px 0}
+.sfoot small{color:var(--mut);font-size:12px}
+.sample{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
